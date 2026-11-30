@@ -79,7 +79,7 @@ npm run typecheck    # type checks every package
 npm run build        # builds shared, API and extension
 ```
 
-Run the API locally (listens on `PORT`, default 8080):
+Run the API locally (listens on `PORT`, default 8080). Optionally copy `apps/api/.env.example` to `apps/api/.env` first; it is git-ignored:
 
 ```bash
 npm run build
