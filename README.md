@@ -70,4 +70,33 @@ docs/           Notes and decisions
 
 ## Getting started
 
-Setup instructions will be added once the project skeleton lands.
+Needs Node 22.12 or newer.
+
+```bash
+npm install          # installs all three packages
+npm test             # builds shared, then runs every test
+npm run typecheck    # type checks every package
+npm run build        # builds shared, API and extension
+```
+
+Run the API locally (listens on `PORT`, default 8080):
+
+```bash
+npm run build
+npm run start -w @vault/api
+curl localhost:8080/health
+```
+
+Build the extension, then load `apps/extension/.output/chrome-mv3` as an unpacked extension in Chrome:
+
+```bash
+npm run build -w @vault/extension
+```
+
+### What works today
+
+- `packages/shared`: dates and age bands, search words, the booking sheet (adults first, with warnings). Fully tested.
+- `apps/extension`: side panel shell, and the auto-fill engine with tests against a demo form. See [docs/auto-fill.md](docs/auto-fill.md). No real booking site is configured yet.
+- `apps/api`: health endpoint only. Login, database and search come next.
+
+Test data in this repo is synthetic. Never commit real documents, passwords or keys.

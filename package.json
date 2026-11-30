@@ -1,0 +1,25 @@
+{
+  "name": "travellers-vault",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Internal tool: capture traveller documents once, reuse the checked details in every booking.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @vault/shared",
+    "build": "npm run build:shared && npm run build -w @vault/api && npm run build -w @vault/extension",
+    "test": "npm run build:shared && npm run test --workspaces --if-present",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
